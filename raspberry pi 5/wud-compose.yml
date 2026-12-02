@@ -1,0 +1,10 @@
+  services:
+    wud:
+      container_name: wud
+      image: fmartinou/whats-up-docker:latest
+      restart: unless-stopped
+      ports:
+        - '3000:3000'
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+        - /volume2/docker/wud/store:/store
