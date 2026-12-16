@@ -1,10 +1,26 @@
-  services:
-    wud:
-      container_name: wud
-      image: fmartinou/whats-up-docker:latest
-      restart: unless-stopped
-      ports:
-        - '3000:3000'
-      volumes:
-        - /var/run/docker.sock:/var/run/docker.sock
-        - /volume2/docker/wud/store:/store
+services:
+  wud:
+    container_name: wud
+    image: fmartinou/whats-up-docker:latest
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Amsterdam
+      - WUD_WATCHER_LOCAL_WATCHBYDEFAULT=false
+      - WUD_TRIGGER_DOCKER_AUTO_AUTO=true
+      - WUD_TRIGGER_DOCKER_AUTO_INCLUDEBYDEFAULT=false
+      - WUD_TRIGGER_DOCKER_AUTO_THRESHOLD=all
+      - WUD_TRIGGER_DOCKER_AUTO_ROLLBACK=true
+      - WUD_TRIGGER_DOCKER_AUTO_PRUNE=true
+      - WUD_TRIGGER_DOCKER_PRELOAD_AUTO=false
+      - WUD_TRIGGER_DOCKER_PRELOAD_INCLUDEBYDEFAULT=false
+      - WUD_TRIGGER_DOCKER_PRELOAD_PRELOAD=true
+      - WUD_TRIGGER_DOCKER_PRELOAD_PRUNE=true
+    labels:
+      - wud.watch=true
+      - wud.trigger.docker.auto.enabled=false
+      - wud.trigger.docker.preload.enabled=false
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /volume2/docker/wud/store:/store

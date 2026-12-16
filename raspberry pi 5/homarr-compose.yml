@@ -3,6 +3,9 @@ services:
     container_name: homarr
     image: ghcr.io/homarr-labs/homarr:latest
     restart: unless-stopped
+    labels:
+      - wud.watch=true
+      - wud.trigger.docker.auto.enabled=true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /volume2/docker/homarr/appdata:/appdata

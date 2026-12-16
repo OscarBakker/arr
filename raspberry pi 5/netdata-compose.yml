@@ -15,6 +15,9 @@ services:
     container_name: netdata
     hostname: raspberrypi
     restart: unless-stopped
+    labels:
+      - wud.watch=true
+      - wud.trigger.docker.auto.enabled=true
     pid: host
     network_mode: host
     mem_limit: 512m # 512mb of memory because the pi 5 hasn't enough memory to run netdata without limiting it

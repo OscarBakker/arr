@@ -3,6 +3,9 @@ services:
     image: portainer/portainer-ce:latest
     container_name: portainer
     restart: unless-stopped
+    labels:
+      - wud.watch=true
+      - wud.trigger.docker.preload.enabled=true
     security_opt:
       - no-new-privileges:true
     volumes:
